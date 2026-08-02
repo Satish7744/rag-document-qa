@@ -1,0 +1,14 @@
+[
+  {
+    "question": "What stack does CampusPulse AI use?",
+    "expected_page": 1,
+    "expected_filename": "notes.txt",
+    "expected_keywords": ["FastAPI", "React"]
+  },
+  {
+    "question": "Which AI model powers the sentiment analysis feature?",
+    "expected_page": 2,
+    "expected_filename": "notes.txt",
+    "expected_keywords": ["Llama"]
+  }
+]

@@ -1,0 +1,345 @@
+:root {
+  --paper: #faf8f3;
+  --paper-dim: #f0ede4;
+  --ink: #1c1b19;
+  --ink-soft: #57534a;
+  --archive-blue: #2b4570;
+  --margin-red: #a63d40;
+  --line: #d8d3c5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: 100vh;
+}
+
+/* --- Shelf (left pane) --- */
+.shelf {
+  background: var(--paper-dim);
+  border-right: 1px solid var(--line);
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.shelf-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.upload-btn {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s, color 0.15s;
+}
+
+.upload-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.upload-error {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--margin-red);
+  margin: -8px 0 0 0;
+}
+
+.shelf-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shelf-empty {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.shelf-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.shelf-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.shelf-item-name {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shelf-item-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+
+.shelf-item-remove {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 0 0 8px;
+}
+
+.shelf-item-remove:hover {
+  color: var(--margin-red);
+}
+
+.status-pill {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  padding: 6px 0;
+  color: var(--ink-soft);
+}
+
+.status-ready { color: #3a6b45; }
+.status-offline, .status-no-key { color: var(--margin-red); }
+
+/* --- Reading pane (right) --- */
+.reading-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 48px 64px;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.turn-greeting {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.greeting-label {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--archive-blue);
+  background: var(--paper-dim);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 2px 8px;
+  margin-bottom: 10px;
+}
+
+.turn-greeting .turn-answer {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.turn {
+  margin-bottom: 40px;
+}
+
+.turn-question {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--archive-blue);
+  border-left: 2px solid var(--archive-blue);
+  padding-left: 10px;
+  margin: 0 0 14px 0;
+}
+
+.turn-answer {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.turn-loading {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  background: var(--archive-blue);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Citation footnote tabs */
+.citation-wrap {
+  position: relative;
+  display: inline;
+}
+
+.citation-tab {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  vertical-align: super;
+  background: var(--archive-blue);
+  color: var(--paper);
+  border: none;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin: 0 1px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.citation-tab:hover {
+  background: var(--margin-red);
+}
+
+.citation-card {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  transform: translateY(-8px);
+  width: 300px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  z-index: 10;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.citation-card-head {
+  display: block;
+  color: #d8b9a6;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.citation-card-body {
+  display: block;
+  color: #e8e5dd;
+}
+
+/* Ask form */
+.ask-form {
+  display: flex;
+  gap: 10px;
+  padding: 20px 64px 32px;
+  border-top: 1px solid var(--line);
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.ask-form input {
+  flex: 1;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: "Source Serif 4", serif;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.ask-form input:focus {
+  outline: 2px solid var(--archive-blue);
+  outline-offset: -1px;
+}
+
+.ask-form button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ask-form button:disabled {
+  background: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .shelf {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    max-height: 260px;
+  }
+  .thread, .ask-form {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
